@@ -12,7 +12,7 @@ final class MoneyTypeTest extends TestCase
 {
     public function testConvertToPhpValue(): void
     {
-        $platform = $this->createMock(AbstractPlatform::class);
+        $platform = self::createStub(AbstractPlatform::class);
         $type = new MoneyType();
         self::assertNull($type->convertToPHPValue(null, $platform));
         self::assertNull($type->convertToPHPValue('', $platform));
@@ -25,23 +25,22 @@ final class MoneyTypeTest extends TestCase
     public function testConvertToInvalidPhpValue(): void
     {
         $this->expectException(ConversionException::class);
-        $platform = $this->createMock(AbstractPlatform::class);
+        $platform = self::createStub(AbstractPlatform::class);
         $type = new MoneyType();
         $type->convertToPHPValue('invalid', $platform);
     }
 
     public function testConvertToPhpValueWithCurrency(): void
     {
-        $platform = $this->createMock(AbstractPlatform::class);
-        $type = new MoneyType();
-        $type->setCurrency('GBP');
+        $platform = self::createStub(AbstractPlatform::class);
+        $type = new MoneyType('GBP');
         $money = $type->convertToPHPValue(10, $platform);
         self::assertEquals('GBP', $money?->getCurrency()->getCode());
     }
 
     public function testConvertToDatabaseValue(): void
     {
-        $platform = $this->createMock(AbstractPlatform::class);
+        $platform = self::createStub(AbstractPlatform::class);
         $type = new MoneyType();
         self::assertNull($type->convertToDatabaseValue(null, $platform));
         self::assertEquals(200, $type->convertToDatabaseValue(Money::EUR(200), $platform));
@@ -50,7 +49,7 @@ final class MoneyTypeTest extends TestCase
     public function testConvertToInvalidDatabaseValue(): void
     {
         $this->expectException(ConversionException::class);
-        $platform = $this->createMock(AbstractPlatform::class);
+        $platform = self::createStub(AbstractPlatform::class);
         $type = new MoneyType();
         $type->convertToDatabaseValue('invalid', $platform);
     }

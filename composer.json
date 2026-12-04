@@ -12,8 +12,8 @@
     ],
     "require": {
         "php": "^8.4",
-        "doctrine/dbal": "^4.0",
-        "moneyphp/money": "^4.0",
+        "doctrine/dbal": "^4.3",
+        "moneyphp/money": "^4.0.3",
         "symfony/config": "^7.4 || ^8.0",
         "symfony/dependency-injection": "^7.4 || ^8.0",
         "symfony/form": "^7.4 || ^8.0",
@@ -23,6 +23,9 @@
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpunit/phpunit": "^12.5 || ^13.2"
+    },
+    "conflict": {
+        "doctrine/doctrine-bundle": "<3.4"
     },
     "config": {
         "sort-packages": true

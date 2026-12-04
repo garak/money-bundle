@@ -10,15 +10,11 @@ use Money\Money;
 
 final class MoneyType extends Type
 {
-    /** @var non-empty-string */
-    private string $currency = 'EUR';
-
     /**
      * @param non-empty-string $currency
      */
-    public function setCurrency(string $currency): void
+    public function __construct(private readonly string $currency = 'EUR')
     {
-        $this->currency = $currency;
     }
 
     public function getSQLDeclaration(array $column, AbstractPlatform $platform): string

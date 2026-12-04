@@ -1,5 +1,6 @@
 <?php
 
+use Garak\Money\DoctrineType\MoneyType as MoneyDbalType;
 use Garak\Money\FormTypeExtension\MoneyTypeExtension;
 use Garak\Money\TwigExtension\MoneyFormatRuntime;
 use Garak\Money\TwigExtension\MoneyFormat;
@@ -8,6 +9,12 @@ use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();
+
+    $services
+        ->set(MoneyDbalType::class)
+        ->args(['%garak.money.currency%'])
+        ->tag('doctrine.dbal.type', ['type_name' => 'money'])
+    ;
 
     $services
         ->set(MoneyFormat::class)
