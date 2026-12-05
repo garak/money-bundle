@@ -26,7 +26,7 @@ final class MoneyTypeExtension extends AbstractTypeExtension
         if ($this->transformToMoney) {
             $transformer = new CallbackTransformer(
                 static fn (?Money $value): ?string => $value?->getAmount(),
-                fn (?float $value): ?Money => null === $value ? null : new Money((string) $value, new Currency($this->currency)),
+                fn (?float $value): ?Money => null === $value ? null : new Money((int) \round($value), new Currency($this->currency)),
             );
         } else {
             $transformer = new CallbackTransformer(

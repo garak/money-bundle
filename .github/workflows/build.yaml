@@ -45,6 +45,9 @@ jobs:
                     - description: 'Symfony 8.1'
                       php: '8.5'
                       symfony: 8.1.*
+                    - description: 'Symfony 8.2'
+                      php: '8.6'
+                      symfony: 8.2.*
         name: PHP ${{ matrix.php }} tests (${{ matrix.description }})
         steps:
             - name: Checkout
